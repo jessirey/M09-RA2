@@ -1,28 +1,56 @@
+import java.util.ArrayList;
 import java.util.List;
 
-public class Taula extends Thread {
+public class Taula{
 
-    private static Forquilla forquilles = new Forquilla();
+    private List<Forquilla> forquilles;
 
-    private static Filosof comensals = new Filosof(forquilles);
+    private List<Filosof> comensals;
     // cada filosofo y con sus tenedores
 
     private int numeroFilosofs;
     private int numeroForquilles;
     
+    public Taula(int numeroFilosofs) {
+        comensals = new ArrayList<>();
+        forquilles = new ArrayList<>();
 
-    public static Forquilla getForquilles() {
+
+        for (int i = 0; i < numeroFilosofs; i++) {
+            forquilles.add(new Forquilla(i, false));
+        }
+
+        for (int i = 0; i < numeroFilosofs; i++) {
+            Filosof filosofo = new Filosof("Filòsof: fil" + i);
+            filosofo.setForquillaEsquerr(forquilles.get(i));
+            filosofo.setForquillaDret(forquilles.get((i+1) % numeroFilosofs));
+
+            comensals.add(filosofo);
+        }
+
+    }
+    
+    
+    public List<Forquilla> getForquilles() {
         return forquilles;
     }
-    public static void setForquilles(Forquilla forquilles) {
-        Taula.forquilles = forquilles;
+
+
+    public void setForquilles(List<Forquilla> forquilles) {
+        this.forquilles = forquilles;
     }
-    public static Filosof getComensals() {
+
+
+    public List<Filosof> getComensals() {
         return comensals;
     }
-    public static void setComensals(Filosof comensals) {
-        Taula.comensals = comensals;
+
+
+    public void setComensals(List<Filosof> comensals) {
+        this.comensals = comensals;
     }
+
+
     public int getNumeroFilosofs() {
         return numeroFilosofs;
     }
@@ -36,37 +64,29 @@ public class Taula extends Thread {
         this.numeroForquilles = numeroForquilles;
     }
 
-    public Taula() {
-        this.numeroFilosofs =4;
-        this.numeroForquilles = 4;
-        // asignacion de las forquilles
+    
+    public void showTaula() {
 
-    }
-    public void showTaula(List<Forquilla> forquillas, List<Filosof> comensals) {
-
-        for (int j = 0; j < forquillas.size(); j++) {
+        for (Filosof filosofo : comensals) {
         
-            System.printf("%s:fil$d esq:%d dret:%d", comensals.getName(), i, forquillas.getNumero(), forquillas.getNumero());
+            System.out.printf("%s esq:%d dret:%d", filosofo.getName(), filosofo.getForquillaEsquerr().getNumero(), filosofo.getForquillaDret().getNumero());
         }
     }
 
     public void cridarATaula() {
-        ((Thread) comensals).start();
+
+        for (Filosof filosofo : comensals) {
+            filosofo.start(); 
+        }
     }
 
-    @Override
-    public void run() {
-
-
-        Taula mesa = new Taula();
-        showTaula(comensals());
-        cridarATaula();
-       
-        
-        
-    }
     
-
+    public static void main(String[] args) {
+        
+        Taula taula = new Taula(4);
+        taula.showTaula();
+        taula.cridarATaula();
+    }
 
 
 }
