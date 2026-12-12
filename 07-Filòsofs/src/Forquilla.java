@@ -1,7 +1,7 @@
 public class Forquilla {
 
     private int numero;
-    private boolean enUs;
+    private volatile boolean enUs;
       //enum y crida de filosofo
 
     public Forquilla() {}

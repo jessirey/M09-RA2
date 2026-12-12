@@ -12,6 +12,9 @@ public class Taula{
     private int numeroForquilles;
     
     public Taula(int numeroFilosofs) {
+
+        this.numeroFilosofs = numeroFilosofs;
+        this.numeroForquilles = numeroFilosofs;
         comensals = new ArrayList<>();
         forquilles = new ArrayList<>();
 
@@ -21,7 +24,7 @@ public class Taula{
         }
 
         for (int i = 0; i < numeroFilosofs; i++) {
-            Filosof filosofo = new Filosof("Filòsof: fil" + i);
+            Filosof filosofo = new Filosof("Comensal: fil" + i);
             filosofo.setForquillaEsquerr(forquilles.get(i));
             filosofo.setForquillaDret(forquilles.get((i+1) % numeroFilosofs));
 
@@ -69,7 +72,7 @@ public class Taula{
 
         for (Filosof filosofo : comensals) {
         
-            System.out.printf("%s esq:%d dret:%d", filosofo.getName(), filosofo.getForquillaEsquerr().getNumero(), filosofo.getForquillaDret().getNumero());
+            System.out.printf("%s esq:%d dret:%d\n", filosofo.getName(), filosofo.getForquillaEsquerr().getNumero(), filosofo.getForquillaDret().getNumero());
         }
     }
 
